@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prédiction de l'état du réseau</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Prédiction de l'état du réseau</h1>
+
+    <form action="/predict" method="POST" class="form-grid">
+
+        <div class="form-group">
+            <label for="Packet_Size">Taille des paquets (octets)</label>
+            <input type="number" id="Packet_Size" name="Packet_Size" placeholder="Ex : 1500" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Packet_Rate">Débit des paquets (paquets/s)</label>
+            <input type="number" id="Packet_Rate" name="Packet_Rate" placeholder="Ex : 500" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Throughput">Débit utile (Mbps)</label>
+            <input type="number" id="Throughput" name="Throughput" placeholder="Ex : 100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Bandwidth_Usage">Utilisation de la bande passante (%)</label>
+            <input type="number" id="Bandwidth_Usage" name="Bandwidth_Usage" placeholder="Ex : 75" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Latency">Latence (ms)</label>
+            <input type="number" id="Latency" name="Latency" placeholder="Ex : 20" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Jitter">Gigue (ms)</label>
+            <input type="number" id="Jitter" name="Jitter" placeholder="Ex : 5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Packet_Loss">Perte de paquets (%)</label>
+            <input type="number" step="0.01" id="Packet_Loss" name="Packet_Loss" placeholder="Ex : 0.5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Link_Utilization">Utilisation du lien (%)</label>
+            <input type="number" id="Link_Utilization" name="Link_Utilization" placeholder="Ex : 80" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Active_Users">Nombre d'utilisateurs actifs</label>
+            <input type="number" id="Active_Users" name="Active_Users" placeholder="Ex : 120" required>
+        </div>
+
+        <div class="form-group">
+            <label for="Protocol">Protocole</label>
+            <select id="Protocol" name="Protocol" required>
+                <option value="">-- Choisir --</option>
+                <option value="TCP">TCP</option>
+                <option value="UDP">UDP</option>
+                <option value="ICMP">ICMP</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Application">Application</label>
+            <select id="Application" name="Application" required>
+                <option value="">-- Choisir --</option>
+                <option value="HTTP">HTTP</option>
+                <option value="HTTPS">HTTPS</option>
+                <option value="VoIP">VoIP</option>
+                <option value="FTP">FTP</option>
+                <option value="SSH">SSH</option>
+                <option value="DNS">DNS</option>
+                <option value="DHCP">DHCP</option>
+                <option value="SMTP">SMTP</option>
+                <option value="Zoom">Zoom</option>
+                <option value="Teams">Teams</option>
+                <option value="Ping">Ping</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="QoS_Class">Classe QoS</label>
+            <select id="QoS_Class" name="QoS_Class" required>
+                <option value="">-- Choisir --</option>
+                <option value="Best Effort">Best Effort</option>
+                <option value="Video">Video</option>
+                <option value="Voice">Voice</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+
+        <div class="btn-container">
+            <button type="submit">Prédire l'état du réseau</button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

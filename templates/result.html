@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat de la prédiction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Résultat de la prédiction</h1>
+
+    <div class="prediction {{ couleur }}">
+
+        <h2>{{ titre }}</h2>
+
+        <h3>État prédit :</h3>
+
+        <p class="etat">{{ prediction }}</p>
+
+    </div>
+
+    <div class="recommendation">
+
+        <h3>📋 Recommandations</h3>
+
+        <ul>
+
+            {% for conseil in conseils %}
+                <li>{{ conseil }}</li>
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <a href="/" class="btn">Nouvelle prédiction</a>
+
+</div>
+
+</body>
+</html>
